@@ -41,16 +41,16 @@ When `n > 0`, the function performs a constant amount of work (`1`) to print `n`
 `n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
 
 **5. Recursion tree:**
-![Recursion Tree](images/task1_func2.png)
+![Recursion Tree](images/task1_func1.png)
 
-6. Master Theorem case (for decreasing functions):
-Since a = 1, Case 2 applies: T(n) = O(n * f(n)).
+**6. Master Theorem case (for decreasing functions):**
+Since a = 1, Case 2 applies: `T(n) = O(n * f(n)).`
 
-7. Resulting asymptotic time complexity:
-T(n) = O(n * 1) = O(n).
+**7. Resulting asymptotic time complexity:**
+`T(n) = O(n * 1) = O(n).`
 
-8. Comparison (manual solution vs. theorem):
-Both the step-by-step substitution (T(n) = n + 1) and the Master Theorem for decreasing functions (O(n * 1)) give the exact same result: linear time complexity, O(n).
+**8. Comparison (manual solution vs. theorem):**
+Both the step-by-step substitution (`T(n) = n + 1`) and the Master Theorem for decreasing functions (`O(n * 1)`) give the exact same result: linear time complexity, `O(n)`.
 
 ### Function 2: T(n) = T(n - 1) + n
 
@@ -87,8 +87,77 @@ Since `a = 1`, **Case 2** applies: `T(n) = O(n * f(n))`.
 
 **8. Comparison (manual solution vs. theorem):**
 Both the step-by-step substitution (`T(n) = n(n + 1)/2 + 1`) and the Master Theorem for decreasing functions (`O(n * n)`) give the exact same result: **quadratic time complexity, `O(n²)`**.
+
 ### Function 3: T(n) = T(n - 1) + log n
+
+**1. Parameters:**
+- `a = 1` (there is 1 recursive call: `fun(n - 1)`)
+- `b = 1` (the input size decreases by 1 at each step)
+- `f(n) = log n` (the `for` loop multiplies `i` by 2 each iteration, so it runs `log₂ n` times)
+
+**2. Derivation from the code:**
+When `n > 0`, the function executes a `for` loop starting at `i = 1` and doubling `i` (`i = i * 2`) until `i >= n`, which performs `O(log n)` work (simplified as `log n`). After the loop finishes, it makes one recursive call `fun(n - 1)`, taking `T(n - 1)` time. Thus, the recurrence relation is `T(n) = T(n - 1) + log n`, with base case `T(0) = 1`.
+
+**3. Step-by-step solution (substitution / iteration method):**
+- `T(n) = T(n - 1) + log n`
+- `T(n) = T(n - 2) + log(n - 1) + log n`
+- `T(n) = T(n - 3) + log(n - 2) + log(n - 1) + log n`
+- After `k` steps: `T(n) = T(n - k) + log(n - k + 1) + ... + log(n - 1) + log n`
+- The recursion stops when `n - k = 0`, so `k = n`.
+- Substituting `k = n`: `T(n) = T(0) + log 1 + log 2 + ... + log n`
+- Using the logarithm property `log a + log b = log(a * b)`:
+  `T(n) = 1 + log(1 * 2 * ... * n) = 1 + log(n!)`
+- By Stirling's approximation, `log(n!) = Θ(n log n)`, so the time complexity is **`O(n log n)`** (more tightly, **`Θ(n log n)`**).
+
+**4. Recursion depth:**
+`n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
+
+**5. Recursion tree:**
+![Recursion Tree](images/task1_func3.png)
+
+**6. Master Theorem case (for decreasing functions):**
+Since `a = 1`, **Case 2** applies: `T(n) = O(n * f(n))`.
+
+**7. Resulting asymptotic time complexity:**
+`T(n) = O(n * log n) = O(n log n)`.
+
+**8. Comparison (manual solution vs. theorem):**
+Both the step-by-step substitution (`T(n) = 1 + log(n!) = Θ(n log n)`) and the Master Theorem for decreasing functions (`O(n * log n)`) give the exact same result: **linearithmic time complexity, `O(n log n)`**.
+
 ### Function 4: T(n) = 2T(n - 1) + 1
+
+**1. Parameters:**
+- `a = 2` (there are 2 recursive calls: `fun(n - 1)` is called twice)
+- `b = 1` (the input size decreases by 1 at each step)
+- `f(n) = 1` (constant work outside the recursive calls: one `if` check and one `System.out.println(n)`)
+
+**2. Derivation from the code:**
+When `n > 0`, the function performs a constant amount of work (`1`) to print `n` and then makes **two** identical recursive calls with `n - 1`, each taking `T(n - 1)` time. Thus, the recurrence relation is `T(n) = 2T(n - 1) + 1`, with base case `T(0) = 1`.
+
+**3. Step-by-step solution (substitution / iteration method):**
+- `T(n) = 2T(n - 1) + 1`
+- `T(n) = 2(2T(n - 2) + 1) + 1 = 2²T(n - 2) + 2 + 1`
+- `T(n) = 2²(2T(n - 3) + 1) + 2 + 1 = 2³T(n - 3) + 2² + 2 + 1`
+- After `k` steps: `T(n) = 2^k T(n - k) + (2^(k-1) + ... + 2 + 1)`
+- The recursion stops when `n - k = 0`, so `k = n`.
+- Substituting `k = n` and using the geometric series formula `1 + 2 + ... + 2^(n-1) = 2^n - 1`:
+  `T(n) = 2^n * T(0) + (2^n - 1) = 2^n * 1 + 2^n - 1 = 2^(n+1) - 1`
+- Dropping constants gives **`O(2^n)`** (more tightly, **`Θ(2^n)`**).
+
+**4. Recursion depth:**
+`n` (the longest path from `fun(n)` down to `fun(0)` has length `n`, although the total number of calls in the tree is `2^(n+1) - 1`).
+
+**5. Recursion tree:**
+![Recursion Tree](images/task1_func4.png)
+
+**6. Master Theorem case (for decreasing functions):**
+Since `a = 2 > 1`, **Case 3** applies: `T(n) = O(a^(n/b) * f(n))`.
+
+**7. Resulting asymptotic time complexity:**
+`T(n) = O(2^(n/1) * 1) = O(2^n)`.
+
+**8. Comparison (manual solution vs. theorem):**
+Both the step-by-step substitution (`T(n) = 2^(n+1) - 1`) and the Master Theorem for decreasing functions (`O(2^n * 1)`) give the exact same result: **exponential time complexity, `O(2^n)`**.
 
 ### Comparison of Decreasing Functions
 
