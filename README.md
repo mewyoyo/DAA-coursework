@@ -27,7 +27,18 @@ Depending on the value of **a**, we get three cases:
 
 ## Task 2: Dividing Functions and Master Theorem
 ### Master Theorem for Dividing Functions
-(Explanation of T(n) = aT(n / b) + f(n), parameters a, b, f(n), and theorem cases.)
+This theorem applies to divide-and-conquer recurrences where the input size is divided by a constant factor:
+
+`T(n) = aT(n / b) + f(n)`
+
+- **a** (`a >= 1`): the number of recursive subproblems.
+- **b** (`b > 1`): the factor by which the input size is divided at each step.
+- **f(n)**: the work done outside the recursive calls (dividing and combining).
+
+We compare **f(n)** with **n^(log_b a)** (which represents the cost of the leaves in the recursion tree):
+1. **Case 1:** If `f(n)` grows polynomially slower than `n^(log_b a)`, then `T(n) = Θ(n^(log_b a))` (the leaves dominate).
+2. **Case 2:** If `f(n)` grows at the same rate as `n^(log_b a)`, then `T(n) = Θ(n^(log_b a) * log n)` (work is balanced across all levels).
+3. **Case 3:** If `f(n)` grows polynomially faster than `n^(log_b a)` and satisfies the regularity condition `a * f(n/b) <= c * f(n)` for some `c < 1`, then `T(n) = Θ(f(n))` (the root dominates).
 
 ### Function 1: T(n) = T(n / 2) + 1
 ### Function 2: T(n) = T(n / 2) + n
