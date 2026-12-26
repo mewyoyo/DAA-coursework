@@ -161,6 +161,15 @@ Both the step-by-step substitution (`T(n) = 2^(n+1) - 1`) and the Master Theorem
 
 ### Comparison of Decreasing Functions
 
+| Function | Recurrence | `a` | `b` | `f(n)` | Recursion Depth | Theorem Case | Time Complexity | Growth Type |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Function 1 | `T(n) = T(n - 1) + 1` | 1 | 1 | `1` | `n` | Case 2 (`a = 1`) | `O(n)` | Linear |
+| Function 2 | `T(n) = T(n - 1) + n` | 1 | 1 | `n` | `n` | Case 2 (`a = 1`) | `O(n²)` | Quadratic |
+| Function 3 | `T(n) = T(n - 1) + log n` | 1 | 1 | `log n` | `n` | Case 2 (`a = 1`) | `O(n log n)` | Linearithmic |
+| Function 4 | `T(n) = 2T(n - 1) + 1` | 2 | 1 | `1` | `n` | Case 3 (`a > 1`) | `O(2^n)` | Exponential |
+
+**Key takeaway:** All four functions have the same recursion depth (`n`), because `n` decreases by `1` at every step. However, when `a = 1`, the total time depends only on multiplying `f(n)` by `n` (giving polynomial or linearithmic growth). As soon as `a` becomes `2` (even with constant work `f(n) = 1`), the number of calls doubles at every level, causing **exponential growth (`O(2^n)`)** — making Function 4 drastically slower than the others for large `n`.
+
 ## Task 2: Dividing Functions and Master Theorem
 ### Master Theorem for Dividing Functions
 This theorem applies to divide-and-conquer recurrences where the input size is divided by a constant factor:
@@ -177,10 +186,149 @@ We compare **f(n)** with **n^(log_b a)** (which represents the cost of the leave
 3. **Case 3:** If `f(n)` grows polynomially faster than `n^(log_b a)` and satisfies the regularity condition `a * f(n/b) <= c * f(n)` for some `c < 1`, then `T(n) = Θ(f(n))` (the root dominates).
 
 ### Function 1: T(n) = T(n / 2) + 1
+
+**1. Parameters:**
+- `a = 1` (there is 1 recursive subproblem: `fun(n / 2)`)
+- `b = 2` (the input size is divided by 2 at each step)
+- `f(n) = 1` (constant work outside the recursive call: one `if` check and one `System.out.println(n)`)
+
+**2. Derivation from the code:**
+When `n > 1`, the function performs a constant amount of work (`1`) to print `n` and then makes a single recursive call with `n / 2`, which takes `T(n / 2)` time. Thus, the recurrence relation is `T(n) = T(n / 2) + 1`, with base case `T(1) = 1`.
+
+**3. Recursion tree:**
+![Recursion Tree](images/task2_func1.png)
+
+**4. Levels analysis (number of calls, input size, work per level):**
+
+| Level | Number of Calls | Input Size per Call | Work at Level |
+| :---: | :---: | :---: | :---: |
+| 0 | 1 | `n` | `1` |
+| 1 | 1 | `n / 2` | `1` |
+| 2 | 1 | `n / 4` | `1` |
+| ... | ... | ... | ... |
+| `k` | 1 | `n / 2^k` | `1` |
+| `log₂ n` (base) | 1 | `1` | `1` |
+
+**5. Height (depth) of the recursion tree:**
+The recursion stops when `n / 2^k = 1`, which gives `2^k = n`, so **`k = log₂ n`**.
+
+**6. Total work calculation (step-by-step):**
+- There are `log₂ n + 1` levels in total (from level `0` to level `log₂ n`).
+- At every level, the work performed is `1`.
+- Total work: `T(n) = 1 + 1 + ... + 1` (`log₂ n + 1` times) `= log₂ n + 1`.
+- Dropping constants gives **`O(log n)`** (more tightly, **`Θ(log n)`**).
+
+**7. Master Theorem case (for dividing functions):**
+- Compute `n^(log_b a) = n^(log_2 1) = n^0 = 1`.
+- Compare `f(n) = 1` with `n^(log_b a) = 1`: they grow at the exact same rate (`f(n) = Θ(n^(log_b a))`).
+- Therefore, **Case 2** applies: `T(n) = Θ(n^(log_b a) * log n)`.
+
+**8. Resulting asymptotic time complexity:**
+`T(n) = Θ(1 * log n) = Θ(log n)`.
+
+**9. Comparison (recursion-tree / manual analysis vs. Master Theorem):**
+Both the recursion-tree analysis (`log₂ n + 1`) and the Master Theorem (**Case 2**: `Θ(log n)`) produce the exact same result: **logarithmic time complexity, `Θ(log n)`**.
+
 ### Function 2: T(n) = T(n / 2) + n
+
+**1. Parameters:**
+- `a = 1` (there is 1 recursive subproblem: `fun(n / 2)`)
+- `b = 2` (the input size is divided by 2 at each step)
+- `f(n) = n` (the `for` loop runs `n` times, printing `n` at each iteration)
+
+**2. Derivation from the code:**
+When `n > 1`, the function executes a `for` loop from `0` to `n - 1`, which performs `O(n)` work (simplified as `n`). After the loop finishes, it makes one recursive call `fun(n / 2)`, taking `T(n / 2)` time. Thus, the recurrence relation is `T(n) = T(n / 2) + n`, with base case `T(1) = 1`.
+
+**3. Recursion tree:**
+![Recursion Tree](images/task2_func2.png)
+
+**4. Levels analysis (number of calls, input size, work per level):**
+
+| Level | Number of Calls | Input Size per Call | Work at Level |
+| :---: | :---: | :---: | :---: |
+| 0 | 1 | `n` | `n` |
+| 1 | 1 | `n / 2` | `n / 2` |
+| 2 | 1 | `n / 4` | `n / 4` |
+| ... | ... | ... | ... |
+| `k` | 1 | `n / 2^k` | `n / 2^k` |
+| `log₂ n` (base) | 1 | `1` | `1` |
+
+**5. Height (depth) of the recursion tree:**
+The recursion stops when `n / 2^k = 1`, which gives `2^k = n`, so **`k = log₂ n`**.
+
+**6. Total work calculation (step-by-step):**
+- Summing the work across all levels gives a geometric series:
+  `T(n) = n + n/2 + n/4 + ... + 2 + 1`
+- Factor out `n`:
+  `T(n) = n * (1 + 1/2 + 1/4 + ... + 1/n)`
+- The sum of the infinite geometric series `1 + 1/2 + 1/4 + ...` converges to `2`.
+- Therefore, `T(n) <= 2n`, which gives **`O(n)`** (more tightly, **`Θ(n)`**).
+
+**7. Master Theorem case (for dividing functions):**
+- Compute `n^(log_b a) = n^(log_2 1) = n^0 = 1`.
+- Compare `f(n) = n` with `n^(log_b a) = 1`: `f(n)` grows polynomially faster (`n = Ω(n^(0 + ε))` for `ε = 1`).
+- Check the regularity condition: `a * f(n / b) <= c * f(n)` → `1 * (n / 2) <= c * n`, which holds for `c = 1/2 < 1`.
+- Therefore, **Case 3** applies: `T(n) = Θ(f(n))`.
+
+**8. Resulting asymptotic time complexity:**
+`T(n) = Θ(n)`.
+
+**9. Comparison (recursion-tree / manual analysis vs. Master Theorem):**
+Both the recursion-tree analysis (geometric series converging to `2n`) and the Master Theorem (**Case 3**: `Θ(n)`) produce the exact same result: **linear time complexity, `Θ(n)`**.
+
 ### Function 3: T(n) = 2T(n / 2) + n
 
+**1. Parameters:**
+- `a = 2` (there are 2 recursive subproblems: `fun(n / 2)` is called twice)
+- `b = 2` (the input size is divided by 2 at each step)
+- `f(n) = n` (the `for` loop runs `n` times, printing `n` at each iteration)
+
+**2. Derivation from the code:**
+When `n > 1`, the function executes a `for` loop from `0` to `n - 1`, which performs `O(n)` work (simplified as `n`). After the loop finishes, it makes **two** recursive calls `fun(n / 2)`, each taking `T(n / 2)` time. Thus, the recurrence relation is `T(n) = 2T(n / 2) + n`, with base case `T(1) = 1`.
+
+**3. Recursion tree:**
+![Recursion Tree](images/task2_func3.png)
+
+**4. Levels analysis (number of calls, input size, work per level):**
+
+| Level | Number of Calls | Input Size per Call | Work at Level |
+| :---: | :---: | :---: | :---: |
+| 0 | `1` (`2^0`) | `n` | `1 * n = n` |
+| 1 | `2` (`2^1`) | `n / 2` | `2 * (n / 2) = n` |
+| 2 | `4` (`2^2`) | `n / 4` | `4 * (n / 4) = n` |
+| ... | ... | ... | ... |
+| `k` | `2^k` | `n / 2^k` | `2^k * (n / 2^k) = n` |
+| `log₂ n` (base) | `n` (`2^(log₂ n)`) | `1` | `n * 1 = n` |
+
+**5. Height (depth) of the recursion tree:**
+The recursion stops when `n / 2^k = 1`, which gives `2^k = n`, so **`k = log₂ n`**.
+
+**6. Total work calculation (step-by-step):**
+- There are `log₂ n + 1` levels in total (from level `0` to level `log₂ n`).
+- At **every single level**, the total work across all calls is exactly `n`.
+- Total work: `T(n) = n * (log₂ n + 1) = n log₂ n + n`.
+- Keeping the dominant term gives **`O(n log n)`** (more tightly, **`Θ(n log n)`**).
+
+**7. Master Theorem case (for dividing functions):**
+- Compute `n^(log_b a) = n^(log_2 2) = n^1 = n`.
+- Compare `f(n) = n` with `n^(log_b a) = n`: they grow at the exact same rate (`f(n) = Θ(n^(log_b a))`).
+- Therefore, **Case 2** applies: `T(n) = Θ(n^(log_b a) * log n)`.
+
+**8. Resulting asymptotic time complexity:**
+`T(n) = Θ(n * log n) = Θ(n log n)`.
+
+**9. Comparison (recursion-tree / manual analysis vs. Master Theorem):**
+Both the recursion-tree analysis (`n log₂ n + n`) and the Master Theorem (**Case 2**: `Θ(n log n)`) produce the exact same result: **linearithmic time complexity, `Θ(n log n)`**.
+
 ### Comparison of Dividing Functions
+
+| Function | Recurrence | `a` | `b` | `f(n)` | `n^(log_b a)` | Tree Height | Master Theorem Case | Time Complexity | Growth Type |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Function 1 | `T(n) = T(n / 2) + 1` | 1 | 2 | `1` | `1` | `log₂ n` | Case 2 (`f(n) = Θ(n^(log_b a))`) | `Θ(log n)` | Logarithmic |
+| Function 2 | `T(n) = T(n / 2) + n` | 1 | 2 | `n` | `1` | `log₂ n` | Case 3 (`f(n) = Ω(n^(log_b a + ε))`) | `Θ(n)` | Linear |
+| Function 3 | `T(n) = 2T(n / 2) + n` | 2 | 2 | `n` | `n` | `log₂ n` | Case 2 (`f(n) = Θ(n^(log_b a))`) | `Θ(n log n)` | Linearithmic |
+
+**Key takeaway:** All three dividing functions have the same tree height (`log₂ n`), because `n` is halved at every step. In Function 1, every level does constant work (`1`), leading to `Θ(log n)`. In Function 2, the work at the root (`n`) dominates the decreasing geometric series below it, leading to `Θ(n)`. In Function 3, the number of subproblems doubles (`a = 2`) while the input size halves, so the work remains balanced at `n` on every level — resulting in `Θ(n log n)` (the same complexity as Merge Sort).
 
 ## References
 - YouTube Video - https://youtu.be/6IBuvYqxk1w?si=SmJ6T-uqclotY4K-
