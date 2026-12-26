@@ -19,6 +19,41 @@ Depending on the value of **a**, we get three cases:
 3. **Case 3 (`a > 1`):** `T(n) = O(a^(n/b) * f(n))` — the number of recursive calls grows exponentially, dominating the runtime.
 
 ### Function 1: T(n) = T(n - 1) + 1
+### Function 1: T(n) = T(n - 1) + 1
+
+**1. Parameters:**
+- `a = 1` (there is 1 recursive call: `fun(n - 1)`)
+- `b = 1` (the input size decreases by 1 at each step)
+- `f(n) = 1` (constant work outside the recursive call: one `if` check and one `System.out.println(n)`)
+
+**2. Derivation from the code:**
+When `n > 0`, the function performs a constant amount of work (`1`) to print `n` and then makes a single recursive call with `n - 1`, which takes `T(n - 1)` time. Thus, the recurrence relation is `T(n) = T(n - 1) + 1`, with base case `T(0) = 1` (just the `if` check).
+
+**3. Step-by-step solution (substitution / iteration method):**
+- `T(n) = T(n - 1) + 1`
+- `T(n) = (T(n - 2) + 1) + 1 = T(n - 2) + 2`
+- `T(n) = (T(n - 3) + 1) + 2 = T(n - 3) + 3`
+- After `k` steps: `T(n) = T(n - k) + k`
+- The recursion stops when `n - k = 0`, which means `k = n`.
+- Substituting `k = n`: `T(n) = T(0) + n = 1 + n`.
+- Dropping constants gives **`O(n)`** (more tightly, **`Θ(n)`**).
+
+**4. Recursion depth:**
+`n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
+
+**5. Recursion tree:**
+```text
+fun(n)       -> work: 1
+  |
+fun(n - 1)   -> work: 1
+  |
+fun(n - 2)   -> work: 1
+  |
+ ...
+  |
+fun(1)       -> work: 1
+  |
+fun(0)       -> base case: 1
 ### Function 2: T(n) = T(n - 1) + n
 ### Function 3: T(n) = T(n - 1) + log n
 ### Function 4: T(n) = 2T(n - 1) + 1
