@@ -19,7 +19,6 @@ Depending on the value of **a**, we get three cases:
 3. **Case 3 (`a > 1`):** `T(n) = O(a^(n/b) * f(n))` — the number of recursive calls grows exponentially, dominating the runtime.
 
 ### Function 1: T(n) = T(n - 1) + 1
-### Function 1: T(n) = T(n - 1) + 1
 
 **1. Parameters:**
 - `a = 1` (there is 1 recursive call: `fun(n - 1)`)
@@ -42,19 +41,52 @@ When `n > 0`, the function performs a constant amount of work (`1`) to print `n`
 `n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
 
 **5. Recursion tree:**
-```text
-fun(n)       -> work: 1
-  |
-fun(n - 1)   -> work: 1
-  |
-fun(n - 2)   -> work: 1
-  |
- ...
-  |
-fun(1)       -> work: 1
-  |
-fun(0)       -> base case: 1
+![Recursion Tree](images/task1_func2.png)
+
+6. Master Theorem case (for decreasing functions):
+Since a = 1, Case 2 applies: T(n) = O(n * f(n)).
+
+7. Resulting asymptotic time complexity:
+T(n) = O(n * 1) = O(n).
+
+8. Comparison (manual solution vs. theorem):
+Both the step-by-step substitution (T(n) = n + 1) and the Master Theorem for decreasing functions (O(n * 1)) give the exact same result: linear time complexity, O(n).
+
 ### Function 2: T(n) = T(n - 1) + n
+
+**1. Parameters:**
+- `a = 1` (there is 1 recursive call: `fun(n - 1)`)
+- `b = 1` (the input size decreases by 1 at each step)
+- `f(n) = n` (the `for` loop runs `n` times, printing `n` at each iteration)
+
+**2. Derivation from the code:**
+When `n > 0`, the function executes a `for` loop from `0` to `n - 1`, which performs `O(n)` work (simplified as `n`). After the loop finishes, it makes one recursive call `fun(n - 1)`, which takes `T(n - 1)` time. Thus, the recurrence relation is `T(n) = T(n - 1) + n`, with base case `T(0) = 1`.
+
+**3. Step-by-step solution (substitution / iteration method):**
+- `T(n) = T(n - 1) + n`
+- `T(n) = (T(n - 2) + (n - 1)) + n = T(n - 2) + (n - 1) + n`
+- `T(n) = T(n - 3) + (n - 2) + (n - 1) + n`
+- After `k` steps: `T(n) = T(n - k) + (n - k + 1) + ... + (n - 1) + n`
+- The recursion stops when `n - k = 0`, so `k = n`.
+- Substituting `k = n`: `T(n) = T(0) + 1 + 2 + ... + (n - 1) + n`
+- Using the arithmetic series formula `1 + 2 + ... + n = n(n + 1) / 2`:
+  `T(n) = 1 + n(n + 1) / 2 = (n² + n) / 2 + 1`
+- Keeping only the dominant term gives **`O(n²)`** (more tightly, **`Θ(n²)`**).
+
+**4. Recursion depth:**
+`n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
+
+**5. Recursion tree:**
+![Recursion Tree](images/task1_func2.png)
+
+**6. Master Theorem case (for decreasing functions):**
+Since `a = 1`, **Case 2** applies: `T(n) = O(n * f(n))`.
+
+**7. Resulting asymptotic time complexity:**
+`T(n) = O(n * n) = O(n²)`.
+
+**8. Comparison (manual solution vs. theorem):**
+Both the step-by-step substitution (`T(n) = n(n + 1)/2 + 1`) and the Master Theorem for decreasing functions (`O(n * n)`) give the exact same result: **quadratic time complexity, `O(n²)`**.
 ### Function 3: T(n) = T(n - 1) + log n
 ### Function 4: T(n) = 2T(n - 1) + 1
 
