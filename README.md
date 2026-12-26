@@ -1,7 +1,12 @@
 # Recurrence Relations and Master Theorem — Coursework
 
 ## Overview
-Brief description of the coursework and goals.
+## Overview
+This coursework explores how to represent and analyze the time complexity of recursive algorithms using recurrence relations and the Master Theorem. It covers two main types of recurrences:
+- **Task 1 (Decreasing Functions):** four recursive functions where the input size decreases by a constant amount (`T(n) = aT(n - b) + f(n)`).
+- **Task 2 (Dividing Functions):** three recursive functions where the input size is divided by a constant factor (`T(n) = aT(n / b) + f(n)`).
+
+For each function, this repository provides the recurrence derivation from the Java code, parameter identification (`a`, `b`, `f(n)`), step-by-step analysis, recursion tree diagrams (in `images/`), Master Theorem application, and Java implementations (in `code/`).
 
 ## Task 1: Decreasing Functions and Master Theorem
 ### Master Theorem for Decreasing Functions
