@@ -48,3 +48,5 @@ We compare **f(n)** with **n^(log_b a)** (which represents the cost of the leave
 
 ## References
 - YouTube Video - https://youtu.be/6IBuvYqxk1w?si=SmJ6T-uqclotY4K-
+- YouTube Video - https://youtu.be/CyknhZbfMqc?si=tu1MuHKglSxbaTSx
+- Book - https://mcube.lab.nycu.edu.tw/~cfung/docs/books/cormen2001algorithms.pdf
