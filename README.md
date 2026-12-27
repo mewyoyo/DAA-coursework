@@ -46,7 +46,7 @@ When `n > 0`, the function performs a constant amount of work (`1`) to print `n`
 `n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
 
 **5. Recursion tree:**
-![Recursion Tree](images/task1_func1.png)
+![Recursion Tree](images/task1_func1.jpg)
 
 **6. Master Theorem case (for decreasing functions):**
 Since a = 1, Case 2 applies: `T(n) = O(n * f(n)).`
@@ -82,7 +82,7 @@ When `n > 0`, the function executes a `for` loop from `0` to `n - 1`, which perf
 `n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
 
 **5. Recursion tree:**
-![Recursion Tree](images/task1_func2.png)
+![Recursion Tree](images/task1_func2.jpg)
 
 **6. Master Theorem case (for decreasing functions):**
 Since `a = 1`, **Case 2** applies: `T(n) = O(n * f(n))`.
@@ -118,7 +118,7 @@ When `n > 0`, the function executes a `for` loop starting at `i = 1` and doublin
 `n` (there are `n` recursive calls from `n` down to `1`, plus the base call `n = 0`).
 
 **5. Recursion tree:**
-![Recursion Tree](images/task1_func3.png)
+![Recursion Tree](images/task1_func3.jpg)
 
 **6. Master Theorem case (for decreasing functions):**
 Since `a = 1`, **Case 2** applies: `T(n) = O(n * f(n))`.
@@ -153,7 +153,7 @@ When `n > 0`, the function performs a constant amount of work (`1`) to print `n`
 `n` (the longest path from `fun(n)` down to `fun(0)` has length `n`, although the total number of calls in the tree is `2^(n+1) - 1`).
 
 **5. Recursion tree:**
-![Recursion Tree](images/task1_func4.png)
+![Recursion Tree](images/task1_func4.jpg)
 
 **6. Master Theorem case (for decreasing functions):**
 Since `a = 2 > 1`, **Case 3** applies: `T(n) = O(a^(n/b) * f(n))`.
@@ -201,7 +201,7 @@ We compare **f(n)** with **n^(log_b a)** (which represents the cost of the leave
 When `n > 1`, the function performs a constant amount of work (`1`) to print `n` and then makes a single recursive call with `n / 2`, which takes `T(n / 2)` time. Thus, the recurrence relation is `T(n) = T(n / 2) + 1`, with base case `T(1) = 1`.
 
 **3. Recursion tree:**
-![Recursion Tree](images/task2_func1.png)
+![Recursion Tree](images/task2_func1.jpg)
 
 **4. Levels analysis (number of calls, input size, work per level):**
 
@@ -245,7 +245,7 @@ Both the recursion-tree analysis (`log₂ n + 1`) and the Master Theorem (**Case
 When `n > 1`, the function executes a `for` loop from `0` to `n - 1`, which performs `O(n)` work (simplified as `n`). After the loop finishes, it makes one recursive call `fun(n / 2)`, taking `T(n / 2)` time. Thus, the recurrence relation is `T(n) = T(n / 2) + n`, with base case `T(1) = 1`.
 
 **3. Recursion tree:**
-![Recursion Tree](images/task2_func2.png)
+![Recursion Tree](images/task2_func2.jpg)
 
 **4. Levels analysis (number of calls, input size, work per level):**
 
@@ -292,7 +292,7 @@ Both the recursion-tree analysis (geometric series converging to `2n`) and the M
 When `n > 1`, the function executes a `for` loop from `0` to `n - 1`, which performs `O(n)` work (simplified as `n`). After the loop finishes, it makes **two** recursive calls `fun(n / 2)`, each taking `T(n / 2)` time. Thus, the recurrence relation is `T(n) = 2T(n / 2) + n`, with base case `T(1) = 1`.
 
 **3. Recursion tree:**
-![Recursion Tree](images/task2_func3.png)
+![Recursion Tree](images/task2_func3.jpg)
 
 **4. Levels analysis (number of calls, input size, work per level):**
 
