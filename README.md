@@ -1,7 +1,6 @@
 # Recurrence Relations and Master Theorem — Coursework
 
 ## Overview
-## Overview
 This coursework explores how to represent and analyze the time complexity of recursive algorithms using recurrence relations and the Master Theorem. It covers two main types of recurrences:
 - **Task 1 (Decreasing Functions):** four recursive functions where the input size decreases by a constant amount (`T(n) = aT(n - b) + f(n)`).
 - **Task 2 (Dividing Functions):** three recursive functions where the input size is divided by a constant factor (`T(n) = aT(n / b) + f(n)`).
