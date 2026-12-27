@@ -335,7 +335,23 @@ Both the recursion-tree analysis (`n log₂ n + n`) and the Master Theorem (**Ca
 
 **Key takeaway:** All three dividing functions have the same tree height (`log₂ n`), because `n` is halved at every step. In Function 1, every level does constant work (`1`), leading to `Θ(log n)`. In Function 2, the work at the root (`n`) dominates the decreasing geometric series below it, leading to `Θ(n)`. In Function 3, the number of subproblems doubles (`a = 2`) while the input size halves, so the work remains balanced at `n` on every level — resulting in `Θ(n log n)` (the same complexity as Merge Sort).
 
+## Code Verification Output
+
+The Java implementations in `code/RecurrenceFunctions.java` were compiled and executed with `n = 16` (and `n = 8` for Task 1 Function 4 due to exponential growth):
+
+```text
+=== Testing with n = 16 ===
+T1F1 O(n):        calls=17, work=16
+T1F2 O(n^2):      calls=17, work=136
+T1F3 O(n log n):  calls=17, work=49
+T1F4 O(2^n) [n=8]: calls=511, work=255
+T2F1 O(log n):    calls=5, work=4
+T2F2 O(n):        calls=5, work=30
+T2F3 O(n log n):  calls=31, work=64\
+```
+
 ## References
 - YouTube Video - https://youtu.be/6IBuvYqxk1w?si=SmJ6T-uqclotY4K-
 - YouTube Video - https://youtu.be/CyknhZbfMqc?si=tu1MuHKglSxbaTSx
+- Youtube Playlist - https://youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O&si=AhBwrE9mXM3qLJx2
 - Book - https://mcube.lab.nycu.edu.tw/~cfung/docs/books/cormen2001algorithms.pdf
